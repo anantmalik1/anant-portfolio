@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-obsidian: #05060a;
+  --color-cyan-glow: #00f0ff;
+  --color-neural-violet: #7c3aed;
+  --color-telemetry-emerald: #10b981;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #05060a;
+  --accent-cyan: #00f0ff;
+  --accent-violet: #7c3aed;
+  --accent-emerald: #10b981;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #05060a;
+  color: #f8fafc;
+}
+
+body {
+  background-color: #05060a;
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05060a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.6);
+}
+
+/* Glassmorphic HUD Panel */
+.hud-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(10, 14, 26, 0.78) 0%,
+    rgba(6, 8, 16, 0.86) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 240, 255, 0.16);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.hud-panel-violet {
+  background: linear-gradient(
+    145deg,
+    rgba(12, 12, 28, 0.78) 0%,
+    rgba(6, 8, 16, 0.88) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(124, 58, 237, 0.26);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Subtle Grid Overlay */
+.spatial-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Chromatic Glitch / Shimmer Title */
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.hero-name-shimmer {
+  background: linear-gradient(
+    110deg,
+    #f8fafc 20%,
+    #00f0ff 42%,
+    #ffffff 50%,
+    #a78bfa 58%,
+    #f8fafc 80%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: filter 0.3s ease;
+}
+
+.hero-name-glitch:hover .hero-name-shimmer {
+  animation: shimmer-sweep 1.8s linear infinite;
+  filter: drop-shadow(-2px 0 rgba(0, 240, 255, 0.65))
+    drop-shadow(2px 0 rgba(124, 58, 237, 0.65));
+}
+
+/* Holographic Ring Rotation */
+@keyframes orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-slow 18s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-reverse 12s linear infinite;
+}
+
+/* Ticker Marquee */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker-scroll 34s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* Reduced Motion overrides */
+body.reduced-motion .animate-orbit-slow,
+body.reduced-motion .animate-orbit-reverse,
+body.reduced-motion .animate-ticker,
+body.reduced-motion .hero-name-shimmer {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-ticker {
+    animation: none !important;
+  }
+}
